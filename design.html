@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صمّم قطعتك · ياقوتة للهدايا الفاخرة</title>
+<meta name="description" content="اختار القطعة واللون، اكتب الاسم واختار الخط، وشوف المعاينة قبل الحجز.">
+<meta property="og:title" content="صمّم قطعتك · ياقوتة للهدايا الفاخرة">
+<meta property="og:description" content="اكتب الاسم، اختار الخط، وشوف المعاينة قبل الحجز">
+<meta property="og:image" content="https://yaqutagifts.com/thumb.jpg">
+<meta property="og:url" content="https://yaqutagifts.com/design.html">
+<link rel="icon" href="emblem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@400;700&family=El+Messiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link href="fonts.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7efe0;--card:#fffaf1;--ink:#2a0d0e;--mute:#6e4a3a;--mr:#4a0a0c;--mr2:#3a0608;--gd:#b8894a;--line:#e3d2b6;--ok:#1f9d55;--bad:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 "Yaquta","FreeSerif",serif}
+a{color:inherit}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(5vw,16px);background:var(--mr2);color:#f6efe3}
+.top img{height:46px;display:block}
+.top a.back{color:#f3d9a4;text-decoration:none;font-size:16px}
+h1{font:700 clamp(28px,4.4vw,44px)/1.3 "Yaquta",serif;color:var(--mr);margin:24px max(5vw,16px) 4px;text-align:center}
+.lead{text-align:center;color:var(--mute);margin:0 16px 18px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,12px) 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.pv{position:static!important}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 20px;margin-bottom:16px}
+.box h2{margin:0 0 10px;font:700 21px "Yaquta",serif;color:var(--mr);display:flex;gap:10px;align-items:center}
+.box h2 b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--mr);color:#f6efe3;font-size:16px}
+.prods{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.prod{flex:0 0 118px;border:2px solid var(--line);border-radius:14px;background:#fff;padding:6px;cursor:pointer;text-align:center;font:600 13px/1.4 "Yaquta",serif;color:var(--ink)}
+.prod img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
+.prod[aria-pressed=true]{border-color:var(--mr);box-shadow:0 0 0 3px rgba(184,137,74,.35)}
+.sel{display:flex;gap:10px;align-items:center;margin-top:10px;color:var(--mute);font-size:15px}
+.sel b{color:var(--mr)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:700 16px "Yaquta",serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip i{width:18px;height:18px;border-radius:50%;border:1px solid #0003}
+.chip[aria-pressed=true]{background:var(--mr);color:#f6efe3;border-color:var(--mr)}
+label{display:block;font-size:15px;color:var(--mute);margin:10px 0 4px}
+input[type=text],input[type=tel],select,textarea{width:100%;min-height:46px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font:18px "Yaquta",serif}
+textarea{min-height:70px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+.fonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.fbtn{border:2px solid var(--line);border-radius:12px;background:#fff;padding:6px 8px;cursor:pointer;color:var(--ink);text-align:center}
+.fbtn span{display:block;font-size:21px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fbtn small{font:13px "Yaquta",serif;color:var(--mute)}
+.fbtn[aria-pressed=true]{border-color:var(--mr);box-shadow:0 0 0 3px rgba(184,137,74,.35)}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.row label{margin:0;display:flex;align-items:center;gap:8px;color:var(--ink)}
+input[type=range]{width:150px;accent-color:var(--mr)}
+.pv{position:sticky;top:12px}
+.stage{background:#ebe2d2;border-radius:18px;padding:14px;border:1px solid var(--line)}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:#fff;box-shadow:0 8px 22px rgba(60,20,25,.14)}
+.pvnote{font-size:14px;color:var(--mute);margin:10px 2px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:999px;border:0;font:700 18px "Yaquta",serif;cursor:pointer;text-decoration:none}
+.btn.wa{background:var(--ok);color:#fff;width:100%}
+.btn.wa[disabled]{background:#9db8a7;cursor:not-allowed}
+.btn.ghost{background:transparent;border:1px solid var(--mr);color:var(--mr)}
+.sum{font-size:16px;line-height:1.9;margin:0;padding:0;list-style:none}
+.sum li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line)}
+.sum li span{color:var(--mute)}
+.price{font-size:24px;color:var(--mr);font-weight:700;margin:8px 0 2px}
+.err{color:var(--bad);font-size:15px;min-height:1.2em;margin:6px 0 0}
+.agree{display:flex!important;gap:10px;align-items:flex-start;color:var(--ink)!important;font-size:16px!important;margin-top:12px!important}
+.agree input{width:22px;height:22px;margin-top:4px;accent-color:var(--mr);flex:none}
+.hint{font-size:14px;color:var(--mute);margin:4px 0 0}
+footer{background:var(--mr2);color:#ecdcc8;padding:24px max(5vw,16px);font-size:15px;text-align:center}
+footer a{color:var(--gd)}
+</style>
+</head>
+<body>
+<header class="top">
+ <a href="./"><img src="logo-cream.png" alt="ياقوتة للهدايا الفاخرة"></a>
+ <a class="back" href="./">← رجوع للكتالوج</a>
+</header>
+<h1>صمّم قطعتك</h1>
+<p class="lead">اختار القطعة واللون، اكتب الاسم واختار الخط، وشوف شلون راح ينحفر. ما نحفر شي إلا بعد ما توافق على البروفة.</p>
+
+<div class="wrap">
+ <div>
+  <section class="box">
+   <h2><b>١</b> اختار القطعة</h2>
+   <div class="prods" id="prods" role="group" aria-label="القطع"></div>
+   <div class="sel" id="selProd">جاري التحميل…</div>
+  </section>
+
+  <section class="box">
+   <h2><b>٢</b> اختار اللون</h2>
+   <div class="chips" id="colors" role="group" aria-label="الألوان"></div>
+  </section>
+
+  <section class="box">
+   <h2><b>٣</b> اكتب النص</h2>
+   <label for="l1">السطر الأول: اللقب (اختياري)</label>
+   <input type="text" id="l1" maxlength="40" placeholder="مثلاً: الدكتور، المهندس، الأستاذ">
+   <label for="l2">السطر الثاني: الاسم</label>
+   <input type="text" id="l2" maxlength="40" placeholder="مثلاً: علي محمد حسن">
+   <label for="l3">السطر الثالث: المنصب (اختياري)</label>
+   <input type="text" id="l3" maxlength="50" placeholder="مثلاً: مدير عام دائرة…">
+   <p class="hint">اكتب الاسم مثل ما تريده ينحفر بالضبط، حرف حرف.</p>
+  </section>
+
+  <section class="box">
+   <h2><b>٤</b> اختار الخط</h2>
+   <div class="fonts" id="fonts" role="group" aria-label="الخطوط"></div>
+   <div class="row" style="margin-top:14px">
+    <label>حجم الاسم <input type="range" id="sz" min="70" max="130" value="100"></label>
+    <label>المسافة بين الأسطر <input type="range" id="gap" min="70" max="150" value="100"></label>
+    <label><input type="checkbox" id="noTash"> شيل التشكيل</label>
+   </div>
+   <p class="hint">هاي خطوط عامة للمعاينة. خط ياقوتة الخاص جاي قريباً.</p>
+  </section>
+
+  <section class="box">
+   <h2><b>٥</b> معلومات التوصيل</h2>
+   <label for="cn">اسمك</label>
+   <input type="text" id="cn" maxlength="60" autocomplete="name">
+   <label for="ph">رقم الهاتف (يبدي بـ07)</label>
+   <input type="tel" id="ph" maxlength="14" inputmode="numeric" autocomplete="tel" dir="ltr" placeholder="07XXXXXXXXX">
+   <label for="city">المحافظة</label>
+   <select id="city"></select>
+   <label for="addr">العنوان (المنطقة وأقرب نقطة دالة)</label>
+   <input type="text" id="addr" maxlength="120">
+   <label for="logo">الشعار</label>
+   <select id="logo"><option value="">بدون شعار</option><option value="one">شعار واحد</option><option value="two">شعارين (يمين ويسار)</option></select>
+   <input type="text" id="logoTxt" maxlength="80" placeholder="شنو الشعار؟ مثلاً: شعار نقابة المحامين" style="display:none;margin-top:8px">
+   <p class="hint" id="logoHint" style="display:none">الشعار ينحفر بالأسود. دزّلنا صورته بالواتساب بعد الحجز.</p>
+   <label for="notes">ملاحظات (اختياري)</label>
+   <textarea id="notes" maxlength="400"></textarea>
+  </section>
+ </div>
+
+ <aside class="pv">
+  <section class="box">
+   <h2>المعاينة</h2>
+   <div class="stage"><canvas id="cv" width="1200" height="520" role="img" aria-label="معاينة النص المحفور"></canvas></div>
+   <p class="pvnote">المعاينة بالأسود حتى تراجع الإملاء والخط. القياس والمكان النهائي يضبطه مصمم ياقوتة، ونرجعلك البروفة قبل الحفر.</p>
+   <div class="row" style="margin-top:10px"><button class="btn ghost" id="dl" type="button">نزّل صورة المعاينة</button></div>
+  </section>
+  <section class="box">
+   <h2>ملخص الطلب</h2>
+   <ul class="sum" id="sum"></ul>
+   <div class="price" id="price"></div>
+   <p class="hint">السعر يشمل حفر الاسم. الشعارات والتوصيل حسب القطعة، ونأكدها وياك.</p>
+   <label class="agree"><input type="checkbox" id="ok"> راجعت الاسم واللقب والمنصب حرف حرف وهو صحيح.</label>
+   <p class="err" id="err" role="alert"></p>
+   <button class="btn wa" id="go" type="button">احجز عالواتساب</button>
+   <p class="hint">تنفتح رسالة جاهزة بيها كل تفاصيل طلبك. دزّها، وموظف ياقوتة يأكد وياك ويرجعلك البروفة.</p>
+  </section>
+ </aside>
+</div>
+
+<footer>ياقوتة للهدايا الفاخرة · بغداد · واتساب <span dir="ltr">0772 224 4874</span> · <a href="./">الكتالوج</a></footer>
+
+<script>
+{
+const WA='9647722244874';
+const FONTS=[
+ {id:'amiri',name:'أميري',fam:'Amiri',note:'نسخ كلاسيكي'},
+ {id:'ruqaa',name:'رقعة',fam:'Aref Ruqaa',note:'رقعة'},
+ {id:'naskh',name:'نسخ',fam:'Noto Naskh Arabic',note:'نسخ واضح'},
+ {id:'messiri',name:'المسيري',fam:'El Messiri',note:'حديث أنيق'},
+ {id:'kufi',name:'كوفي',fam:'Reem Kufi',note:'كوفي'},
+ {id:'cairo',name:'القاهرة',fam:'Cairo',note:'حديث بسيط'}
+];
+const COLORS=[{n:'أسود',c:'#1a1a1a'},{n:'جوزي',c:'#5a3620'},{n:'أوف وايت',c:'#f1ead9'},{n:'بيجي',c:'#d8c3a0'}];
+const CITIES=['بغداد','البصرة','نينوى','أربيل','النجف','كربلاء','بابل','ذي قار','الأنبار','ديالى','واسط','صلاح الدين','كركوك','ميسان','المثنى','القادسية','دهوك','السليمانية','حلبجة'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AR='٠١٢٣٤٥٦٧٨٩';
+const toEn=s=>String(s).replace(/[٠-٩]/g,d=>AR.indexOf(d));
+const priceNum=p=>{const m=toEn(p).match(/(\d+)\s*ألف/);return m?Number(m[1])*1000:0};
+const fmt=n=>n?n.toLocaleString('ar-IQ')+' د.ع':'نأكده وياك';
+const TASH=/[ً-ٰٟ]/g;
+let P=[],S={p:null,color:COLORS[0].n,font:FONTS[0].id};
+try{Object.assign(S,JSON.parse(localStorage.getItem('yq-design')||'{}'))}catch(e){}
+const q=new URLSearchParams(location.search).get('p');if(q)S.p=q.toUpperCase();
+
+$('city').innerHTML=CITIES.map(c=>`<option>${c}</option>`).join('');
+['l1','l2','l3','cn','ph','city','addr','logo','logoTxt','notes'].forEach(k=>{if(S[k]!=null)$(k).value=S[k]});
+['sz','gap'].forEach(k=>{if(S[k])$(k).value=S[k]});$('noTash').checked=!!S.noTash;
+
+function save(){try{const o={p:S.p,color:S.color,font:S.font,noTash:$('noTash').checked,sz:$('sz').value,gap:$('gap').value};['l1','l2','l3','cn','ph','city','addr','logo','logoTxt','notes'].forEach(k=>o[k]=$(k).value);localStorage.setItem('yq-design',JSON.stringify(o))}catch(e){}}
+
+function drawProds(){
+ $('prods').innerHTML=P.map(p=>`<button class="prod" type="button" aria-pressed="${p.id===S.p}" data-id="${esc(p.id)}"><img src="${esc(p.imgs[0])}" alt="" loading="lazy">${esc(p.name)}</button>`).join('');
+ const p=cur();$('selProd').innerHTML=p?`القطعة: <b>${esc(p.name)}</b> (${esc(p.id)}) · ${esc(p.price)}${p.price.includes('ألف')?' د.ع':''}`:'اختار قطعة';
+}
+function drawColors(){$('colors').innerHTML=COLORS.map(c=>`<button class="chip" type="button" aria-pressed="${c.n===S.color}" data-c="${c.n}"><i style="background:${c.c}"></i>${c.n}</button>`).join('')}
+function drawFonts(){
+ const sample=($('l2').value.trim()||'علي محمد').replace(TASH,m=>$('noTash').checked?'':m);
+ $('fonts').innerHTML=FONTS.map(f=>`<button class="fbtn" type="button" aria-pressed="${f.id===S.font}" data-f="${f.id}"><span style="font-family:'${f.fam}',serif">${esc(sample)}</span><small>${f.name} · ${f.note}</small></button>`).join('');
+}
+const cur=()=>P.find(p=>p.id===S.p);
+const fontOf=()=>FONTS.find(f=>f.id===S.font)||FONTS[0];
+const lines=()=>{const t=s=>{s=s.trim().replace(/\s+/g,' ');return $('noTash').checked?s.replace(TASH,''):s};return[t($('l1').value),t($('l2').value),t($('l3').value)]};
+
+const cv=$('cv'),ctx=cv.getContext('2d');
+function fit(txt,fam,weight,size,maxW){ctx.font=`${weight} ${size}px '${fam}'`;let w=ctx.measureText(txt).width;if(w>maxW){size=size*maxW/w;ctx.font=`${weight} ${size}px '${fam}'`}return size}
+function render(){
+ const W=cv.width,H=cv.height,f=fontOf(),[a,b,c]=lines();
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle='#c9b48f';ctx.lineWidth=3;ctx.strokeRect(18,18,W-36,H-36);
+ ctx.strokeStyle='#e6d8bf';ctx.lineWidth=1;ctx.strokeRect(30,30,W-60,H-60);
+ ctx.fillStyle='#111';ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='rtl';
+ const k=$('sz').value/100,g=$('gap').value/100,maxW=W-160;
+ const rows=[];
+ if(a)rows.push({t:a,s:58,w:400});
+ rows.push({t:b||'الاسم هنا',s:118*k,w:700,ph:!b});
+ if(c)rows.push({t:c,s:54,w:400});
+ rows.forEach(r=>r.s=fit(r.t,f.fam,r.w,r.s,maxW));
+ const lh=rows.map(r=>r.s*1.25*g);const tot=lh.reduce((x,y)=>x+y,0);
+ let y=H/2-tot/2;
+ rows.forEach((r,i)=>{ctx.font=`${r.w} ${r.s}px '${f.fam}'`;ctx.fillStyle=r.ph?'#bbb':'#111';ctx.fillText(r.t,W/2,y+lh[i]/2);y+=lh[i]});
+ ctx.font="22px 'Yaquta',serif";ctx.fillStyle='#a08660';ctx.textAlign='left';ctx.direction='ltr';ctx.fillText('yaqutagifts.com',44,H-48);
+ ctx.textAlign='right';ctx.direction='rtl';const p=cur();ctx.fillText((p?p.name+' · ':'')+S.color+' · خط '+f.name,W-44,H-48);
+}
+function rerender(){document.fonts.load(`700 40px '${fontOf().fam}'`).then(render,render);render()}
+
+function summary(){
+ const p=cur(),[a,b,c]=lines(),f=fontOf();
+ const rows=[['القطعة',p?p.name+' ('+p.id+')':'—'],['اللون',S.color],['الخط',f.name],['اللقب',a||'—'],['الاسم',b||'—'],['المنصب',c||'—'],['الشعار',$('logo').value?($('logo').value==='two'?'شعارين':'شعار واحد')+($('logoTxt').value?': '+$('logoTxt').value:''):'بدون']];
+ $('sum').innerHTML=rows.map(r=>`<li><span>${r[0]}</span><b>${esc(r[1])}</b></li>`).join('');
+ $('price').textContent=p?fmt(priceNum(p.price)):'';
+}
+function update(){save();summary();rerender();$('logoTxt').style.display=$('logoHint').style.display=$('logo').value?'block':'none'}
+
+function phoneOk(v){v=toEn(v).replace(/\D/g,'');if(v.startsWith('964'))v='0'+v.slice(3);return /^07\d{9}$/.test(v)?v:null}
+function order(){
+ const p=cur(),[a,b,c]=lines(),f=fontOf(),ph=phoneOk($('ph').value);
+ const miss=[];if(!p)miss.push('القطعة');if(!b)miss.push('الاسم');if(!$('cn').value.trim())miss.push('اسمك');if(!ph)miss.push('رقم هاتف صحيح يبدي بـ07 (١١ رقم)');if(!$('addr').value.trim())miss.push('العنوان');if(!$('ok').checked)miss.push('تأشير المراجعة');
+ if(miss.length){$('err').textContent='ناقص: '+miss.join('، ');return}
+ $('err').textContent='';
+ const o={v:1,product:p.name,pid:p.id,color:S.color,font:'web:'+f.fam,e1:a,e2:b,e3:c,name:$('cn').value.trim(),phone:ph,city:$('city').value,addr:$('addr').value.trim(),logoMode:$('logo').value||'none',logoText:$('logoTxt').value.trim(),notes:$('notes').value.trim(),price:priceNum(p.price),at:Date.now()};
+ const code='YQW1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+ const msg=['مرحبا ياقوتة، أريد أحجز من «صمّم قطعتك»:','','القطعة: '+p.name+' ('+p.id+')','اللون: '+S.color,'الخط: '+f.name,'','النص:',a?'• اللقب: '+a:null,'• الاسم: '+b,c?'• المنصب: '+c:null,'',o.logoMode!=='none'?'الشعار: '+(o.logoMode==='two'?'شعارين':'شعار واحد')+(o.logoText?' ('+o.logoText+')':''):'بدون شعار','','الاسم: '+o.name,'الهاتف: '+ph,'العنوان: '+o.city+'، '+o.addr,o.notes?'ملاحظات: '+o.notes:null,'السعر: '+fmt(o.price),'','راجعت الإملاء وهو صحيح. أنتظر البروفة قبل الحفر.','','رمز الطلب (لموظف ياقوتة):',code].filter(x=>x!==null).join('\n');
+ window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank','noopener');
+}
+
+$('prods').addEventListener('click',e=>{const b=e.target.closest('.prod');if(!b)return;S.p=b.dataset.id;drawProds();update()});
+$('colors').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.color=b.dataset.c;drawColors();update()});
+$('fonts').addEventListener('click',e=>{const b=e.target.closest('.fbtn');if(!b)return;S.font=b.dataset.f;drawFonts();update()});
+['l1','l2','l3','sz','gap','noTash','cn','ph','city','addr','logo','logoTxt','notes'].forEach(k=>$(k).addEventListener('input',()=>{if(k==='l2'||k==='noTash')drawFonts();update()}));
+$('go').addEventListener('click',order);
+$('dl').addEventListener('click',()=>{render();const a=document.createElement('a');a.download='yaquta-preview.png';a.href=cv.toDataURL('image/png');a.click()});
+
+drawColors();drawFonts();update();
+document.fonts.ready.then(()=>{drawFonts();rerender()});
+fetch('products.json').then(r=>r.json()).then(d=>{P=d;if(!cur())S.p=P[0].id;drawProds();update();const el=document.querySelector('.prod[aria-pressed=true]');if(el)el.scrollIntoView({block:'nearest',inline:'center'})}).catch(()=>{$('selProd').textContent='ما انحملت القطع. حدّث الصفحة.'});
+}
+</script>
+</body>
+</html>

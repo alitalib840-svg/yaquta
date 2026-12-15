@@ -113,6 +113,7 @@ footer a{color:var(--gd)}
    <div class="pc" style="flex:2.105 1 0"><img src="hero-a9.jpg" width="1000" height="475" alt=""></div>
    <div class="pc" style="flex:1.351 1 0"><img src="hero-c4.jpg" width="800" height="592" alt=""></div>
   </div>
+  <a class="wa" href="design.html" style="background:#b8894a;color:#2a0d0e;margin:0 auto 16px;font-size:17px">✎ صمّم قطعتك وشوف المعاينة</a>
   <ul class="steps"><li><b>١</b> اختار القطعة</li><li><b>٢</b> دوس «اطلب عالواتساب»</li><li><b>٣</b> تنفتح رسالة جاهزة بصورة القطعة واسمها</li></ul>
   <div class="by">بإشراف المصمم علي طالب · <a href="https://www.instagram.com/ali.taleb86/" target="_blank" rel="noopener">@ali.taleb86</a></div>
 </section>
@@ -157,6 +158,7 @@ function open(id){
   <div class="info"><span class="code" style="position:static;align-self:flex-start">${esc(p.id)} · ${esc(p.cat)}</span><h2>${esc(p.name)}</h2>
   <div class="price"><b>${esc(p.price)}${p.price.includes('ألف')?' د.ع':''}</b>${p.note?`<small>${esc(p.note)}</small>`:''}</div>
   <p>${esc(p.desc)}</p><a class="wa" id="orderBtn" href="${link(p)}" target="_blank" rel="noopener">${waIcon}اطلب هذي القطعة عالواتساب</a>
+  <a class="wa" href="design.html?p=${encodeURIComponent(p.id)}" style="background:#4a0a0c;justify-content:center">✎ صمّم اسمك على هذي القطعة</a>
   <small style="color:var(--mute)">تنفتح رسالة جاهزة بيها اسم القطعة ورقمها وصورتها.</small></div>`;
  const d=document.getElementById('dlg');try{d.showModal()}catch(e){d.setAttribute('open','')}
  const tr=document.getElementById('tr'),dots=document.getElementById('dots');
