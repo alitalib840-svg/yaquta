@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>صمّم قطعتك · ياقوتة للهدايا الفاخرة</title>
+<meta name="claude:search" content="صفحة تصميم قطعة حفر لياقوتة: الزبون يختار القطعة واللون ويكتب اللقب والاسم والمنصب ويختار خط عربي ويشوف معاينة بالأسود، وبعدين يحجز برسالة واتساب جاهزة.">
 <meta name="description" content="اختار القطعة واللون، اكتب الاسم واختار الخط، وشوف المعاينة قبل الحجز.">
 <meta property="og:title" content="صمّم قطعتك · ياقوتة للهدايا الفاخرة">
 <meta property="og:description" content="اكتب الاسم، اختار الخط، وشوف المعاينة قبل الحجز">
@@ -57,7 +58,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:#fff;b
 .pvnote{font-size:14px;color:var(--mute);margin:10px 2px 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:999px;border:0;font:700 18px "Yaquta",serif;cursor:pointer;text-decoration:none}
 .btn.wa{background:var(--ok);color:#fff;width:100%}
-.btn.wa[disabled]{background:#9db8a7;cursor:not-allowed}
+.btn.wa[aria-disabled=true]{background:#9db8a7;cursor:not-allowed}
 .btn.ghost{background:transparent;border:1px solid var(--mr);color:var(--mr)}
 .sum{font-size:16px;line-height:1.9;margin:0;padding:0;list-style:none}
 .sum li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line)}
@@ -147,7 +148,7 @@ footer a{color:var(--gd)}
    <p class="hint">السعر يشمل حفر الاسم. الشعارات والتوصيل حسب القطعة، ونأكدها وياك.</p>
    <label class="agree"><input type="checkbox" id="ok"> راجعت الاسم واللقب والمنصب حرف حرف وهو صحيح.</label>
    <p class="err" id="err" role="alert"></p>
-   <button class="btn wa" id="go" type="button">احجز عالواتساب</button>
+   <a class="btn wa" id="go" href="#" target="_blank" rel="noopener">احجز عالواتساب</a>
    <p class="hint">تنفتح رسالة جاهزة بيها كل تفاصيل طلبك. دزّها، وموظف ياقوتة يأكد وياك ويرجعلك البروفة.</p>
   </section>
  </aside>
@@ -226,25 +227,26 @@ function summary(){
  $('sum').innerHTML=rows.map(r=>`<li><span>${r[0]}</span><b>${esc(r[1])}</b></li>`).join('');
  $('price').textContent=p?fmt(priceNum(p.price)):'';
 }
-function update(){save();summary();rerender();$('logoTxt').style.display=$('logoHint').style.display=$('logo').value?'block':'none'}
+function update(){save();summary();rerender();if(typeof setGo==='function')setGo();$('logoTxt').style.display=$('logoHint').style.display=$('logo').value?'block':'none'}
 
 function phoneOk(v){v=toEn(v).replace(/\D/g,'');if(v.startsWith('964'))v='0'+v.slice(3);return /^07\d{9}$/.test(v)?v:null}
-function order(){
+function build(){
  const p=cur(),[a,b,c]=lines(),f=fontOf(),ph=phoneOk($('ph').value);
  const miss=[];if(!p)miss.push('القطعة');if(!b)miss.push('الاسم');if(!$('cn').value.trim())miss.push('اسمك');if(!ph)miss.push('رقم هاتف صحيح يبدي بـ07 (١١ رقم)');if(!$('addr').value.trim())miss.push('العنوان');if(!$('ok').checked)miss.push('تأشير المراجعة');
- if(miss.length){$('err').textContent='ناقص: '+miss.join('، ');return}
- $('err').textContent='';
- const o={v:1,product:p.name,pid:p.id,color:S.color,font:'web:'+f.fam,e1:a,e2:b,e3:c,name:$('cn').value.trim(),phone:ph,city:$('city').value,addr:$('addr').value.trim(),logoMode:$('logo').value||'none',logoText:$('logoTxt').value.trim(),notes:$('notes').value.trim(),price:priceNum(p.price),at:Date.now()};
+ if(miss.length)return{miss};
+ const o={v:1,product:p.name,pid:p.id,color:S.color,font:'web:'+f.fam,e1:a,e2:b,e3:c,name:$('cn').value.trim(),phone:ph,city:$('city').value,addr:$('addr').value.trim(),logoMode:$('logo').value||'none',logoText:$('logoTxt').value.trim(),notes:$('notes').value.trim(),price:priceNum(p.price)};
  const code='YQW1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
  const msg=['مرحبا ياقوتة، أريد أحجز من «صمّم قطعتك»:','','القطعة: '+p.name+' ('+p.id+')','اللون: '+S.color,'الخط: '+f.name,'','النص:',a?'• اللقب: '+a:null,'• الاسم: '+b,c?'• المنصب: '+c:null,'',o.logoMode!=='none'?'الشعار: '+(o.logoMode==='two'?'شعارين':'شعار واحد')+(o.logoText?' ('+o.logoText+')':''):'بدون شعار','','الاسم: '+o.name,'الهاتف: '+ph,'العنوان: '+o.city+'، '+o.addr,o.notes?'ملاحظات: '+o.notes:null,'السعر: '+fmt(o.price),'','راجعت الإملاء وهو صحيح. أنتظر البروفة قبل الحفر.','','رمز الطلب (لموظف ياقوتة):',code].filter(x=>x!==null).join('\n');
- window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank','noopener');
+ return{url:'https://wa.me/'+WA+'?text='+encodeURIComponent(msg)};
 }
+function setGo(){const r=build();$('go').href=r.url||'#';$('go').setAttribute('aria-disabled',r.url?'false':'true');if(r.url)$('err').textContent=''}
 
 $('prods').addEventListener('click',e=>{const b=e.target.closest('.prod');if(!b)return;S.p=b.dataset.id;drawProds();update()});
 $('colors').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.color=b.dataset.c;drawColors();update()});
 $('fonts').addEventListener('click',e=>{const b=e.target.closest('.fbtn');if(!b)return;S.font=b.dataset.f;drawFonts();update()});
 ['l1','l2','l3','sz','gap','noTash','cn','ph','city','addr','logo','logoTxt','notes'].forEach(k=>$(k).addEventListener('input',()=>{if(k==='l2'||k==='noTash')drawFonts();update()}));
-$('go').addEventListener('click',order);
+$('go').addEventListener('click',e=>{const r=build();if(r.miss){e.preventDefault();$('err').textContent='ناقص: '+r.miss.join('، ')}});
+['l1','l2','l3','noTash','cn','ph','city','addr','logo','logoTxt','notes','ok'].forEach(k=>$(k).addEventListener('input',setGo));$('ok').addEventListener('change',setGo);
 $('dl').addEventListener('click',()=>{render();const a=document.createElement('a');a.download='yaquta-preview.png';a.href=cv.toDataURL('image/png');a.click()});
 
 drawColors();drawFonts();update();
